@@ -1,4 +1,12 @@
 {
- "guncelleme": "2026-12-01T00:00:00+03:00",
- "duyurular": []
+ "guncelleme": "2026-12-01T17:10:30+03:00",
+ "duyurular": [
+  {
+   "id": "1796134230908",
+   "baslik": "Herkese Merhaba",
+   "mesaj": "Uygulamamızı beğendiniz mi?",
+   "tur": "bilgi",
+   "tarih": "2026-12-01T17:10:30+03:00"
+  }
+ ]
 }
