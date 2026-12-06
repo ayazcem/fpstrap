@@ -1,6 +1,13 @@
 {
- "guncelleme": "2026-12-01T21:09:33+03:00",
+ "guncelleme": "2026-12-06T11:04:31+03:00",
  "duyurular": [
+  {
+   "id": "1796544271058",
+   "baslik": "Yeni update bilgilendirmesi!!!",
+   "mesaj": "0.17.0 da ilk açılışta yaşanan birkaç saniyelik donma kasma meydana geldiği için özür dileriz 0.17.1 de bu sorun çözülmüştür yeni bir hata görürseniz discord https://discord.gg/kFMtwbvW3Z adresinden hata bildirebilirsiniz. İyi eğlenceler!!!",
+   "tur": "guncelleme",
+   "tarih": "2026-12-06T11:04:31+03:00"
+  },
   {
    "id": "1796134230908",
    "baslik": "Herkese Merhaba",
