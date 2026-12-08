@@ -4,87 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FPStrap: Roblox için FPS ve görüntü aracı</title>
-<meta name="description" content="FPStrap, Roblox'u daha akıcı ve daha güzel yapan ücretsiz Windows aracı. Grafik modları, FPS göstergesi, 16 imleç, kara delik gökyüzü ve bağlantı doktoru. Enjeksiyon yok.">
+<meta name="description" content="FPStrap, Roblox'u daha akıcı ve daha güzel yapan ücretsiz Windows aracı. Grafik modları, canlı FPS göstergesi, 16 imleç, kara delik gökyüzü ve bağlantı doktoru. Enjeksiyon yok.">
 <meta property="og:title" content="FPStrap">
 <meta property="og:description" content="Roblox için FPS ve görüntü aracı. Enjeksiyon yok, hesabına dokunmaz.">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#070814">
 <link rel="icon" href="app.ico">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<canvas id="bh" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="shade" aria-hidden="true"></div>
 <div class="glow-cursor" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
-<div class="intro" aria-hidden="true"><div class="intro-ring"></div><div class="intro-word">FPStrap</div></div>
+<div class="intro" aria-hidden="true"><div class="intro-ring"></div><div class="intro-word">FPSTRAP</div></div>
 
 <header class="top">
-  <a class="brand" href="#"><img src="app.ico" alt="" width="26" height="26"> FPStrap</a>
-  <nav>
-    <a href="#ozellikler">Özellikler</a>
-    <a href="#kisayollar">Kısayollar</a>
-    <a href="#kurulum">Kurulum</a>
-    <a href="#yenilikler">Yenilikler</a>
+  <div class="top-inner">
+    <a class="brand" href="#"><img src="app.ico" alt="" width="24" height="24"> FPStrap</a>
+    <nav>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#kisayollar">Kısayollar</a>
+      <a href="#kurulum">Kurulum</a>
+      <a href="#yenilikler">Yenilikler</a>
+      <a href="#dpistrap">DPIStrap</a>
+      <a href="#sss">SSS</a>
+    </nav>
     <a class="nav-cta magnetic" href="#indir">İndir</a>
-  </nav>
+  </div>
 </header>
 
 <main>
 <section class="hero">
   <div class="hero-text">
-    <p class="eyebrow reveal"><span class="dot"></span> Windows · Ücretsiz · Sürüm <span class="js-ver">0.13.1</span></p>
-    <h1 class="split">Roblox'u daha <span class="rotator" data-words="akıcı,hızlı,güzel"><span>akıcı</span></span><br><span class="shimmer">kara deliğin içinden</span> oyna.</h1>
-    <p class="lead reveal" style="--d:.9s">FPStrap, Roblox'u kendi ayarlarınla başlatır. Tek tıkla grafik modu, oyun içinde FPS göstergesi, 16 imleç ve gökyüzüne beyaz kara delik. Roblox'un içine hiçbir kod sokmaz.</p>
+    <p class="eyebrow reveal"><span class="dot"></span> Windows · Ücretsiz · Sürüm <span class="js-ver">0.15.1</span></p>
+    <h1 class="split">Roblox'u daha<br><span class="rotator" data-words="akıcı,hızlı,güzel,temiz"><span>akıcı</span></span> oyna.</h1>
+    <p class="lead reveal" style="--d:.9s">Tek tıkla grafik modu, oyunun köşesinde canlı FPS grafiği, 16 imleç ve gökyüzüne kara delik. Hepsi Roblox'un dışından; oyunun içine tek satır kod girmez.</p>
     <div class="actions reveal" style="--d:1.05s">
-      <a class="btn primary magnetic shine js-dl" href="https://github.com/ayazcem/fpstrap/releases/latest/download/FPStrap.rar" download>FPStrap'i indir</a>
+      <a class="btn primary magnetic shine js-dl" href="https://github.com/ayazcem/fpstrap/releases/latest/download/FPStrap.rar" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>FPStrap'i indir</a>
       <a class="btn ghost magnetic" href="#ozellikler">Neler yapıyor?</a>
     </div>
+    <ul class="trust reveal" style="--d:1.2s">
+      <li><i></i>Enjeksiyon yok</li>
+      <li><i></i>Hesabına dokunmaz</li>
+      <li><i></i>Tek tıkla geri alınır</li>
+    </ul>
+  </div>
+  <div class="hero-hud reveal" style="--d:1.4s" aria-hidden="true">
+    <canvas class="hud" data-style="detailed" width="272" height="144"></canvas>
+    <canvas class="hud small" data-style="compact" width="200" height="58"></canvas>
   </div>
   <a class="scroll-hint" href="#ozellikler" aria-label="Aşağı kaydır"><span></span></a>
 </section>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Enjeksiyon yok</span><i>✦</i><span>FPS göstergesi</span><i>✦</i><span>16 imleç</span><i>✦</i><span>Kara delik gökyüzü</span><i>✦</i><span>Bağlantı doktoru</span><i>✦</i><span>Sinematik mod</span><i>✦</i><span>Tek tıkla grafik modu</span><i>✦</i>
-    <span>Enjeksiyon yok</span><i>✦</i><span>FPS göstergesi</span><i>✦</i><span>16 imleç</span><i>✦</i><span>Kara delik gökyüzü</span><i>✦</i><span>Bağlantı doktoru</span><i>✦</i><span>Sinematik mod</span><i>✦</i><span>Tek tıkla grafik modu</span><i>✦</i>
+    <span>Enjeksiyon yok</span><i>✦</i><span>Canlı FPS grafiği</span><i>✦</i><span>%1 düşük</span><i>✦</i><span>16 imleç</span><i>✦</i><span>Kara delik gökyüzü</span><i>✦</i><span>Bağlantı doktoru</span><i>✦</i><span>Sinematik mod</span><i>✦</i><span>Kendini günceller</span><i>✦</i>
+    <span>Enjeksiyon yok</span><i>✦</i><span>Canlı FPS grafiği</span><i>✦</i><span>%1 düşük</span><i>✦</i><span>16 imleç</span><i>✦</i><span>Kara delik gökyüzü</span><i>✦</i><span>Bağlantı doktoru</span><i>✦</i><span>Sinematik mod</span><i>✦</i><span>Kendini günceller</span><i>✦</i>
   </div>
 </div>
 
 <section class="wrap stats">
   <div class="stat reveal"><b data-count="16">0</b><span>imleç</span></div>
   <div class="stat reveal" style="--d:.1s"><b data-count="2048">0</b><span>piksel gökyüzü</span></div>
-  <div class="stat reveal" style="--d:.2s"><b data-count="6">0</b><span>kısayol</span></div>
-  <div class="stat reveal" style="--d:.3s"><b data-count="0" data-suffix="">0</b><span>enjeksiyon</span></div>
+  <div class="stat reveal" style="--d:.2s"><b data-count="30">0</b><span>saniyelik FPS grafiği</span></div>
+  <div class="stat reveal" style="--d:.3s"><b data-count="0">0</b><span>enjeksiyon</span></div>
 </section>
 
 <section id="ozellikler" class="wrap">
-  <h2 class="reveal">Özellikler</h2>
-  <p class="sub reveal">Hepsi Roblox'un dışından. Oyunun içine giren tek bir satır yok.</p>
-  <div class="features">
-    <article class="feat tilt reveal"><div class="icon">◐</div><h3>Grafik modları</h3><p>PvP, FPS, Simülatör ve Sadece FPS. Bir karta bas, Roblox ayarları, imleç ve filtre birlikte ayarlansın. Sadece FPS modu görüntüye dokunmadan Roblox'a daha yüksek işlemci önceliği verir.</p></article>
-    <article class="feat tilt reveal" style="--d:.08s"><div class="icon fps">60</div><h3>FPS göstergesi</h3><p>F6 ile oyunun köşesinde anlık FPS. Ölçüm Roblox'un dışından, Windows'un kendi kayıtlarıyla yapılır.</p></article>
-    <article class="feat tilt reveal" style="--d:.16s"><div class="icon">⌖</div><h3>16 imleç</h3><p>Keskin nişancı, T nişangah, nokta, neon ve daha fazlası. Her imleçte renk, parlama ve siyah kenar. İstersen kendi resmini imleç yap. Shift lock imleci de değişir.</p></article>
-    <article class="feat tilt reveal"><div class="icon">●</div><h3>Kara delik gökyüzü</h3><p>Roblox'un varsayılan gökyüzüne ekran kartıyla 2048x2048 çizilmiş beyaz kara delik. Boyutu, yönü, disk rengi ayarlanır; istersen her açılışta yer değiştirir.</p></article>
-    <article class="feat tilt reveal" style="--d:.08s"><div class="icon">⚕</div><h3>Bağlantı doktoru</h3><p>Oyun resimleri, modeller veya aksesuarlar yüklenmiyorsa Roblox sunucularını tek tek dener, bozuk hosts satırlarını temizler ve şifreli DNS'i açar.</p></article>
-    <article class="feat tilt reveal" style="--d:.16s"><div class="icon">✺</div><h3>Sinematik mod</h3><p>F8 ile ekrana parlama ve renk düzenleme. Roblox'un dışında, ayrı bir katmanda çizilir.</p></article>
-  </div>
-  <p class="fineprint reveal">Gökyüzü sadece kendi gökyüzü olmayan oyunlarda görünür. Oyun kendi gökyüzünü koyduysa o kalır, çünkü onu değiştirmek oyunun içine girmeyi gerektirir. FPS artışı bilgisayarına ve oyuna göre değişir.</p>
-</section>
+  <p class="kicker reveal">Özellikler</p>
+  <h2 class="reveal">Oyunun dışından, <span class="grad">oyunun için.</span></h2>
+  <p class="sub reveal">Her şey Roblox'un izin verdiği ayarlarla ve Windows'un kendi araçlarıyla yapılır.</p>
 
-<div class="bigword" aria-hidden="true"><span>OLAY UFKU · OLAY UFKU · OLAY UFKU ·</span></div>
+  <div class="bento">
+    <article class="card wide fps-card tilt reveal">
+      <div class="card-copy">
+        <span class="tag new">YENİ</span>
+        <h3>Yeni FPS göstergesi</h3>
+        <p>F6 ile oyunun köşesinde cam gibi bir kart: anlık FPS, %1 düşük, kare süresi ve son 30 saniyenin canlı grafiği. Takılmaları turuncu çizgiyle işaretler.</p>
+        <ul class="ticks">
+          <li>Detaylı ya da tek satır sade görünüm</li>
+          <li>Dört köşeden birini seç</li>
+          <li>Windows'un kendi kayıtlarından ölçülür</li>
+        </ul>
+      </div>
+      <div class="card-visual"><canvas class="hud" data-style="detailed" width="272" height="144"></canvas></div>
+    </article>
+
+    <article class="card tilt reveal" style="--d:.08s">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9m6 9V5m6 13v-6"/></svg></div>
+      <h3>Grafik modları</h3>
+      <p>PvP, FPS, Simülatör ve Sadece FPS. Bir karta bas; Roblox ayarları, imleç ve filtre birlikte ayarlansın.</p>
+    </article>
+
+    <article class="card tilt reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></div>
+      <h3>16 imleç</h3>
+      <p>Keskin nişancı, T nişangah, nokta, neon ve dahası. Renk, parlama ve siyah kenar; istersen kendi resmin.</p>
+      <div class="cursors" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+    </article>
+
+    <article class="card tilt reveal" style="--d:.08s">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="3.2"/></svg></div>
+      <h3>Kara delik gökyüzü</h3>
+      <p>Roblox'un varsayılan gökyüzüne ekran kartıyla 2048x2048 çizilmiş kara delik. Boyut, yön ve disk rengi senin.</p>
+    </article>
+
+    <article class="card tilt reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+      <h3>Bağlantı doktoru</h3>
+      <p>Oyun resimleri ve modeller yüklenmiyorsa Roblox sunucularını tek tek dener, bozuk hosts satırlarını temizler, şifreli DNS'i açar.</p>
+    </article>
+
+    <article class="card tilt reveal" style="--d:.08s">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8L17 19l-5-3.2L7 19l1.5-5.9L4 9.3l5.8-.7z"/></svg></div>
+      <h3>Sinematik mod</h3>
+      <p>F8 ile parlama ve renk düzenleme. Roblox'un dışında, ayrı bir katmanda çizilir.</p>
+    </article>
+
+    <article class="card full tilt reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
+      <h3>Kendini günceller, haber verir</h3>
+      <p>Yeni sürüm çıkınca altta güncelleme çubuğu belirir: tek tıkla indirir, kurar ve yeniden açılır. Duyurular ve sana özel mesajlar da uygulamanın içinde.</p>
+    </article>
+  </div>
+  <p class="fineprint reveal">Gökyüzü sadece kendi gökyüzü olmayan oyunlarda görünür; oyun kendi gökyüzünü koyduysa o kalır. FPS artışı bilgisayarına ve oyuna göre değişir.</p>
+</section>
 
 <section class="legit">
   <div class="wrap legit-grid">
-    <div class="reveal"><strong>Enjeksiyon yok</strong><span>Roblox'un içine kod girmez, sadece Roblox'un izin verdiği ayarları kullanır.</span></div>
-    <div class="reveal" style="--d:.1s"><strong>Hesabına dokunmaz</strong><span>Şifren, çerezlerin ve hesabın okunmaz, hiçbir yere gönderilmez.</span></div>
-    <div class="reveal" style="--d:.2s"><strong>Geri alınabilir</strong><span>Tek butonla bütün ayarlar Roblox'tan kaldırılır, gökyüzü eski haline döner.</span></div>
+    <div class="reveal"><b>01</b><strong>Enjeksiyon yok</strong><span>Roblox'un içine kod girmez, sadece Roblox'un izin verdiği ayarları kullanır.</span></div>
+    <div class="reveal" style="--d:.1s"><b>02</b><strong>Hesabına dokunmaz</strong><span>Şifren, çerezlerin ve oturumun okunmaz, hiçbir yere gönderilmez.</span></div>
+    <div class="reveal" style="--d:.2s"><b>03</b><strong>Geri alınabilir</strong><span>Tek butonla bütün ayarlar Roblox'tan kaldırılır, gökyüzü eski haline döner.</span></div>
+  </div>
+</section>
+
+<section id="dpistrap" class="wrap dps">
+  <div class="dps-grid">
+    <div class="dps-copy">
+      <p class="kicker reveal">Kardeş uygulama</p>
+      <h2 class="reveal">Roblox ya da Discord <span class="grad">açılmıyor mu?</span></h2>
+      <p class="sub reveal">Sağlayıcın siteleri adına bakarak kesiyorsa (DPI) DNS'i düzeltmek yetmez. DPIStrap o paketleri DPI'ın okuyamayacağı şekle sokar. VPN değil: hızın düşmez, IP'n değişmez.</p>
+      <ul class="ticks reveal">
+        <li><b>Tek tuş:</b> kara deliğe dokun; siteleri yoklar, kapalı olan varsa 13 motoru aynı anda yarıştırır, çalışanı seçer ve hatırlar.</li>
+        <li><b>Superonline, Türk Telekom ve diğerleri:</b> parçaları birleştiren DPI cihazları için sahte ikizli ve çoklu parçalı motorlar.</li>
+        <li><b>Yeni Chrome ve Discord bağlantıları:</b> iki pakete bölünen büyük selamlaşmayı birleştirip gizler.</li>
+        <li><b>Şifreli DNS:</b> operatör ne aradığını göremez, yalan adres veremez. Windows ayarlarına dokunmaz.</li>
+      </ul>
+      <p class="fineprint reveal">FPStrap'in Bağlantı doktoru bir sunucunun DPI ile engellendiğini görünce "DPIStrap'i aç" butonu çıkarır.</p>
+      <div class="dps-cta reveal">
+        <a class="btn primary magnetic shine" href="https://discord.gg/tF656HMhGP" target="_blank" rel="noopener">Discord'dan iste</a>
+        <span class="dps-note">IP ile engellenen siteleri açamaz; o durumda VPN gerekir.</span>
+      </div>
+    </div>
+    <div class="dps-visual reveal" aria-hidden="true">
+      <div class="dps-hole"><i></i><i></i><i></i></div>
+      <div class="dps-chip c1"><span></span>discord.com</div>
+      <div class="dps-chip c2"><span></span>roblox.com</div>
+      <div class="dps-chip c3"><span></span>youtube.com</div>
+      <div class="dps-packet p1">dis</div>
+      <div class="dps-packet p2">cord.com</div>
+      <div class="dps-packet p3 fake">w3.org?</div>
+    </div>
   </div>
 </section>
 
 <section id="kisayollar" class="wrap">
-  <h2 class="reveal">Kısayollar</h2>
+  <p class="kicker reveal">Kısayollar</p>
+  <h2 class="reveal">Klavyeden <span class="grad">tek tuş.</span></h2>
   <p class="sub reveal">Roblox öndeyken ve FPStrap açıkken çalışır. Dene: şimdi klavyende F4–F8'e bas.</p>
   <div class="keys">
     <div class="key reveal" data-key="F4"><kbd>F4</kbd><span>Gölge ve efektleri kısar, tekrar basınca geri getirir.</span></div>
@@ -92,100 +181,87 @@
     <div class="key reveal" data-key="F6" style="--d:.12s"><kbd>F6</kbd><span>FPS göstergesini açar ve kapatır.</span></div>
     <div class="key reveal" data-key="F7"><kbd>F7</kbd><span>Kısayol kartını gösterir ve gizler.</span></div>
     <div class="key reveal" data-key="F8" style="--d:.06s"><kbd>F8</kbd><span>Sinematik modu açar ve kapatır.</span></div>
-    <div class="key reveal" style="--d:.12s"><kbd>Shift</kbd><kbd>F5</kbd><span>Roblox'un kendi ayrıntılı istatistikleri.</span></div>
+    <div class="key reveal" style="--d:.12s"><span class="combo"><kbd>Shift</kbd><kbd>F5</kbd></span><span>Roblox'un kendi ayrıntılı istatistikleri.</span></div>
   </div>
   <p class="fineprint reveal">PvP modunda kalite kilitlidir, bu yüzden F4 ve F5 çalışmaz. F4 veya F5 hiç tepki vermiyorsa Roblox ayarlarında Graphics Mode'u "Manual" yap.</p>
 </section>
 
-<section id="indir" class="download">
-  <div class="wrap dl-grid">
-    <div class="reveal">
-      <h2>FPStrap'i <span class="shimmer">indir</span></h2>
-      <p class="sub">Sürüm <span class="js-ver">0.13.1</span> · Windows 10 ve 11 · 64 bit<span class="js-size"></span></p>
-      <a class="btn primary big magnetic shine pulse js-dl" id="dl" href="https://github.com/ayazcem/fpstrap/releases/latest/download/FPStrap.rar" download>İndir (<span class="js-ver">0.13.1</span>)</a>
-      <p class="pass">🔑 Arşiv şifrelidir. Şifre Discord sunucumuzda.</p>
-      <p class="fineprint">Dosya imzasız olduğu için Windows uyarı gösterebilir. Yandaki kurulum adımlarına bak.</p>
+<section id="indir" class="wrap">
+  <div class="download reveal">
+    <div class="dl-main">
+      <p class="kicker">İndir</p>
+      <h2>FPStrap'i <span class="grad">indir</span></h2>
+      <p class="sub">Sürüm <span class="js-ver">0.15.1</span> · Windows 10 ve 11 · 64 bit<span class="js-size"></span></p>
+      <a class="btn primary big magnetic shine pulse js-dl" id="dl" href="https://github.com/ayazcem/fpstrap/releases/latest/download/FPStrap.rar" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>İndir (<span class="js-ver">0.15.1</span>)</a>
+      <p class="pass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Arşiv şifrelidir. Şifre Discord sunucumuzda.</p>
+      <p class="fineprint">Dosya imzasız olduğu için Windows uyarı gösterebilir. Yandaki adımlara bak.</p>
     </div>
     <ol id="kurulum" class="steps">
-      <li class="reveal"><strong>Arşivi çıkart.</strong> İnen <code>FPStrap.rar</code> dosyasına sağ tıkla, WinRAR ya da 7-Zip ile "Buraya çıkart" de, Discord'daki şifreyi gir, çıkan <code>FPStrap-Setup</code> dosyasını çalıştır.</li>
-      <li class="reveal" style="--d:.1s"><strong>Windows uyarısını geç.</strong> "Windows kişisel bilgisayarınızı korudu" çıkarsa "Ek bilgi", sonra "Yine de çalıştır".</li>
-      <li class="reveal" style="--d:.2s"><strong>Ayarlarını seç.</strong> FPStrap'i aç, soldaki menüden modunu ve imlecini seç.</li>
-      <li class="reveal" style="--d:.3s"><strong>Roblox'u FPStrap'ten başlat.</strong> Ana sayfada "Roblox'u başlat"a bas. Ayarların geçmesi için Roblox kapalı olmalı.</li>
+      <li><strong>Arşivi çıkart.</strong> İnen <code>FPStrap.rar</code> dosyasına sağ tıkla, WinRAR ya da 7-Zip ile "Buraya çıkart" de, Discord'daki şifreyi gir, çıkan <code>FPStrap-Setup</code> dosyasını çalıştır.</li>
+      <li><strong>Windows uyarısını geç.</strong> "Windows kişisel bilgisayarınızı korudu" çıkarsa "Ek bilgi", sonra "Yine de çalıştır".</li>
+      <li><strong>Ayarlarını seç.</strong> FPStrap'i aç, soldaki menüden modunu ve imlecini seç.</li>
+      <li><strong>Roblox'u FPStrap'ten başlat.</strong> Ana sayfada "Roblox'u başlat"a bas. Ayarların geçmesi için Roblox kapalı olmalı.</li>
     </ol>
   </div>
 </section>
 
 <section id="yenilikler" class="wrap">
-  <h2 class="reveal">Yenilikler</h2>
+  <p class="kicker reveal">Yenilikler</p>
+  <h2 class="reveal">Sürüm <span class="grad">notları</span></h2>
   <div class="changelog" id="changelog">
     <details open class="reveal">
-      <summary><span class="ver">0.13.1</span> Güncelleme bildirimi <em class="new">YENİ</em></summary>
+      <summary><span class="ver">0.15.1</span> Açılış ekranı ve arka plan ayarı <em class="new">YENİ</em></summary>
       <ul>
-        <li>Yeni sürüm çıkınca FPStrap ana sayfada söyler, yenilikleri gösterir ve tek tıkla indirme sayfasını açar.</li>
-        <li>FPStrap'in sitesi açıldı.</li>
+        <li>Yeni açılış ekranı: kara delik ışıktan doğuyor, sonunda ortasından Başlat tuşu çıkıyor.</li>
+        <li>"Arka plan grafiği" sayfası: kara delik arka planının kalitesini ve akıcılığını düşür, sabitle ya da kapat.</li>
+        <li>Güncelleme bildirimi bazı internetlerde hiç çıkmıyordu, düzeltildi.</li>
+      </ul>
+    </details>
+    <details class="reveal">
+      <summary><span class="ver">0.15.0</span> Özel mesajlar</summary>
+      <ul>
+        <li>Sadece sana gönderilen mesajlar "Özel mesajlar" sayfasında görünür, yenisi gelince bildirim çıkar.</li>
+      </ul>
+    </details>
+    <details class="reveal">
+      <summary><span class="ver">0.14.0</span> Duyurular ve kendini güncelleme</summary>
+      <ul>
+        <li>Yeni duyurular menüde kırmızı sayıyla, ana sayfada kartla gelir.</li>
+        <li>"İndir ve güncelle"ye basınca FPStrap indirir, kurar ve yeni sürümle açılır.</li>
       </ul>
     </details>
     <details class="reveal">
       <summary><span class="ver">0.13.0</span> Gökyüzü sayfası</summary>
       <ul>
-        <li>Roblox'un gökyüzüne beyaz kara delik çizer. 2048x2048, ışık deliğin etrafında gerçekten bükülür.</li>
-        <li>Boyut, yükseklik, yön, disk eğimi, parlaklık, yıldızlar ve disk rengi ayarlanır; önizleme anında güncellenir.</li>
-        <li>"Her açılışta değiştir": Roblox her kapandığında kara delik yer değiştirir.</li>
-        <li>İstersen Roblox Studio'da da görünür.</li>
-      </ul>
-    </details>
-    <details class="reveal">
-      <summary><span class="ver">0.12.2</span> Yeni arka plan</summary>
-      <ul>
-        <li>Beyaz Kara Delik: disk dönüyor, sana doğru gelen tarafı daha parlak, kamera yavaşça etrafında dönüyor.</li>
-        <li>Roblox öndeyken veya pencere küçültülünce arka plan tamamen durur.</li>
-      </ul>
-    </details>
-    <details class="reveal">
-      <summary><span class="ver">0.12.1</span> Bağlantı doktoru IPv6</summary>
-      <ul>
-        <li>Şifreli DNS artık IPv6 için de açılıyor.</li>
-        <li>Windows 10'da doktor, Roblox sunucularının doğru adreslerini hosts dosyasına yazar.</li>
-      </ul>
-    </details>
-    <details class="reveal">
-      <summary><span class="ver">0.12.0</span> Yeni arayüz</summary>
-      <ul>
-        <li>Baştan yapılmış arayüz, animasyonlar ve arkada dönen kara delik.</li>
-        <li>Bağlantı doktoru.</li>
-        <li>16 imleç, kendi resmini imleç yapma, renk, parlama ve siyah kenar.</li>
-      </ul>
-    </details>
-    <details class="reveal">
-      <summary><span class="ver">0.11.0 · 0.10.0</span> Neon imleç, Sadece FPS</summary>
-      <ul>
-        <li>Neon imleç ve imleç rengi seçme.</li>
-        <li>"Sadece FPS" modu ve "Roblox'u kapat" butonu.</li>
-        <li>F4 ve F5 kilitliyken oyun içinde uyarı.</li>
+        <li>Roblox'un gökyüzüne kara delik çizer; boyut, yön, disk eğimi ve rengi ayarlanır.</li>
       </ul>
     </details>
   </div>
 </section>
 
 <section id="sss" class="wrap">
-  <h2 class="reveal">Sık sorulanlar</h2>
+  <p class="kicker reveal">SSS</p>
+  <h2 class="reveal">Sık <span class="grad">sorulanlar</span></h2>
   <div class="faq">
-    <div class="tilt reveal"><h3>Ban yer miyim?</h3><p>FPStrap Roblox'un içine kod enjekte etmez ve sadece Roblox'un izin verdiği ayarları kullanır. Yine de Roblox'un buna her zaman izin vereceği garanti değildir, kullanım riski sana aittir.</p></div>
-    <div class="tilt reveal" style="--d:.08s"><h3>Resimler ve modeller yüklenmiyor.</h3><p>Bağlantı doktorunda "Taramayı başlat", sonra "Hepsini onar". Türkiye'de "DNS bu sunucuyu gizliyor" uyarısı çoğu kişide çıkar, onarım bunu düzeltir.</p></div>
-    <div class="tilt reveal"><h3>Bloxstrap ile birlikte çalışır mı?</h3><p>Roblox'u Bloxstrap'ten açarsan FPStrap'in imleci uygulanmaz. En iyi sonuç için Roblox'u FPStrap'ten başlat.</p></div>
-    <div class="tilt reveal" style="--d:.08s"><h3>Nasıl kaldırırım?</h3><p>Windows Ayarlar, Uygulamalar, Yüklü uygulamalar. Kaldırmadan önce bağlantı doktorundan şifreli DNS'i kapat, o kendiliğinden geri alınmaz.</p></div>
+    <details class="reveal"><summary>Ban yer miyim?</summary><p>FPStrap Roblox'un içine kod enjekte etmez ve sadece Roblox'un izin verdiği ayarları kullanır. Yine de Roblox'un buna her zaman izin vereceği garanti değildir, kullanım riski sana aittir.</p></details>
+    <details class="reveal"><summary>FPS göstergesi neden izin istiyor?</summary><p>FPS, Windows'un ekran kartı kayıtlarından ölçülür; Roblox'un içine bakılmaz. Windows bunun için bir kez yönetici izni ister, sonra oturumu kapatıp açman yeter.</p></details>
+    <details class="reveal"><summary>Resimler ve modeller yüklenmiyor.</summary><p>Bağlantı doktorunda "Taramayı başlat", sonra "Hepsini onar". Türkiye'de "DNS bu sunucuyu gizliyor" uyarısı çoğu kişide çıkar, onarım bunu düzeltir.</p></details>
+    <details class="reveal"><summary>Bloxstrap ile birlikte çalışır mı?</summary><p>Roblox'u Bloxstrap'ten açarsan FPStrap'in imleci uygulanmaz. En iyi sonuç için Roblox'u FPStrap'ten başlat.</p></details>
+    <details class="reveal"><summary>Nasıl kaldırırım?</summary><p>Windows Ayarlar, Uygulamalar, Yüklü uygulamalar. Kaldırmadan önce bağlantı doktorundan şifreli DNS'i kapat, o kendiliğinden geri alınmaz.</p></details>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <span><img src="app.ico" alt="" width="18" height="18"> FPStrap · yapan: <strong>kakaolus3t</strong> (Discord)</span>
+    <span class="foot-brand"><img src="app.ico" alt="" width="18" height="18"> FPStrap · yapan: <strong>kakaolus3t</strong> (Discord)</span>
     <span class="muted">Roblox ile bir bağlantısı yoktur. Roblox, Roblox Corporation'ın markasıdır.</span>
   </div>
 </footer>
 
-<script src="blackhole.js"></script>
+<script src="nebula.js"></script>
+<script src="hud.js"></script>
 <script src="effects.js"></script>
 <script src="release.js"></script>
 <script src="announce.js"></script>

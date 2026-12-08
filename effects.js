@@ -28,7 +28,7 @@
 
   // Changing word in the headline: one word at a time, slides out up and in from below.
   const rot = document.querySelector('.rotator');
-  if (rot && !reduce) {
+  if (rot && !reduce && !/[?&]still/.test(location.search)) {
     const words = rot.dataset.words.split(','), el = rot.firstElementChild; let n = 0;
     setInterval(() => {
       el.classList.add('out');
@@ -70,7 +70,7 @@
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     bar.style.transform = `scaleX(${scrollY / max})`;
     top.classList.toggle('scrolled', scrollY > 40);
-    document.documentElement.style.setProperty('--dim', Math.min(0.5, scrollY / innerHeight * 0.6).toFixed(3));
+    document.documentElement.style.setProperty('--dim', Math.min(0.32, scrollY / innerHeight * 0.4).toFixed(3));
     if (big && !reduce) {
       const r = big.parentElement.getBoundingClientRect();
       big.style.setProperty('--bx', `${(r.top - innerHeight) * 0.6}px`);
@@ -93,8 +93,8 @@
     document.querySelectorAll('.tilt').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--ry', `${(x - 0.5) * 16}deg`);
-        card.style.setProperty('--rx', `${(0.5 - y) * 16}deg`);
+        card.style.setProperty('--ry', `${(x - 0.5) * 7}deg`);
+        card.style.setProperty('--rx', `${(0.5 - y) * 7}deg`);
         card.style.setProperty('--gx', `${x * 100}%`);
         card.style.setProperty('--gy', `${y * 100}%`);
       });
